@@ -40,6 +40,21 @@ export type Chapter = {
 
 export const birthday = { month: 2, day: 9, year: 2027 };
 
+/**
+ * The moment the last chapter and the film unlock: 00:00 on her birthday in
+ * Pakistan (UTC+5). One instant for everyone, so the countdown and the server
+ * lock always agree. The locked content itself lives in ./after.ts and is never
+ * sent before this time.
+ */
+export const unlockAt = Date.UTC(birthday.year, birthday.month - 1, birthday.day) - 5 * 3600_000;
+
+/** Shown in place of the locked part. Nothing secret in here. */
+export const locked = {
+  label: "Agla chapter · 9 Feb ko khulega",
+  title: "Abhi nahi, jaan",
+  note: "Ye hissa 9 Feb se pehle kisi ko nahi dikhta. Sabr ka phal meetha hota hai, aur sab se bara hissa tumhara hi hai.",
+};
+
 export const cover = {
   greeting: "Happy birthday, my love. Before the chocolates, a story.",
   title: "The sweetest bloom",
@@ -215,22 +230,4 @@ export const chapters: Chapter[] = [
     art: { kind: "dinner", you: "you", me: "me", dessertNote: ["biggest piece", "→ to her. obviously."], footer: "I was already in training." },
     bridge: "And that brings us to tonight…",
   },
-  {
-    id: "next",
-    label: "The next chapter · opens on Feb 9",
-    title: "I’ll always save you the biggest piece",
-    body: [
-      "Look at the garden now. Your flower, in full bloom. Papa’s gold flower on one side, exactly where he planted it. And mine on the other.",
-      "He gave you the biggest piece of everything. I’m taking over that job now. (And the chores? Still not yours.)",
-    ],
-    stage: "garden",
-    sky: "#3A2630",
-    night: true,
-    art: { kind: "finale", letter: "My dearest, [[your letter to her goes here, in your own words]]", signOff: "— yours, always" },
-  },
 ];
-
-export const ending = {
-  film: { title: "Your story, the film", note: "90 to 120 seconds, made from your photos", src: undefined as string | undefined },
-  last: "to be written together…",
-};
