@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { birthday } from "@/content/story";
+import { unlockAt } from "@/content/story";
 
 type Parts = { d: number; h: number; m: number; s: number };
 
@@ -21,8 +21,7 @@ export function Countdown() {
   const [left, setLeft] = useState<Parts | null>(null);
 
   useEffect(() => {
-    const target = new Date(birthday.year, birthday.month - 1, birthday.day);
-    const tick = () => setLeft(split(target.getTime() - Date.now()));
+    const tick = () => setLeft(split(unlockAt - Date.now()));
     tick();
     const id = setInterval(tick, 1000);
     return () => clearInterval(id);
